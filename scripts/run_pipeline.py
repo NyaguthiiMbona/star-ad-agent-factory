@@ -61,36 +61,45 @@ def get_radio_africa_routing(category: str) -> str:
         return (
             "1) Official Tender, Graduation & Accreditation Notices via The Star / MyGov "
             "(100,000 copies distributed countrywide across public offices, institutions, and key hubs); "
-            "2) Mass Student & Parent Intake Reach via Radio Jambo (Nairobi's #1 Swahili station and among "
-            "Kenya's top stations nationally) alongside Kiss 100 for youth awareness."
+            "2) Direct Youth, Campus & Parent Intake Reach via Kiss 100 (43.9% national reach / ~9.5M "
+            "listeners) and Homeboyz Radio (103.5 FM Nairobi / 91.2 FM Eldoret, Kenya's leading urban youth "
+            "and sports culture station), paired with Radio Jambo (Nairobi's #1 Swahili station with 16.0M "
+            "national listeners) and Gukena FM (92.2 FM Nairobi / 92.8 FM Nakuru & Mount Kenya) to mobilize "
+            "parents and guardians."
         )
     if "sacco" in cat or "real estate" in cat or "investment" in cat:
         return (
             "1) Statutory & Legal Notice Credibility via The Star / MyGov (100,000 copies distributed "
             "countrywide) for AGM notices, title deed issuance schedules, and land balloting updates; "
-            "2) High-Trust Executive & Investor Reach via Classic 105 (ranked among Kenya's top radio "
-            "stations with 58.4% reach, skewing heavily toward adults aged 25-44 and mid-to-upper-income "
-            "professionals and decision-makers) plus East FM."
+            "2) High-Trust Executive, Investor & Regional Member Reach via Classic 105 (58.4% national reach / "
+            "15.6M listeners, skewing heavily toward adults aged 25-44 and mid-to-upper-income decision-makers), "
+            "East FM (Kenya's premier English-language Asian community station reaching high-net-worth business "
+            "owners and commercial investors), and Gukena FM (deep grassroots trust across Nairobi, Mount Kenya, "
+            "and Rift Valley Sacco & land-buying members)."
         )
     if "agro" in cat or "machinery" in cat or "agriculture" in cat or "climate" in cat:
         return (
-            "1) Grassroots Farmer & Agribusiness Reach via Radio Jambo (Nairobi's #1 Swahili station and "
-            "among Kenya's top stations nationally) and regional vernacular stations for seasonal equipment "
-            "and input campaigns; 2) Policy, Tender & Research Dissemination via The Star / MyGov "
-            "(100,000 copies distributed countrywide)."
+            "1) Grassroots Farmer, Cooperative & Agribusiness Reach via Radio Jambo (Nairobi's #1 Swahili "
+            "station with 16.0M national listeners) and Gukena FM (92.2 FM Nairobi / 92.8 FM Nakuru & Mount "
+            "Kenya, connecting directly with dairy, tea, coffee, and commercial farming households), "
+            "complemented by East FM for commercial agribusiness distributors and industrial suppliers; "
+            "2) Policy, Tender & Research Dissemination via The Star / MyGov (100,000 copies distributed countrywide)."
         )
     if "health" in cat or "medical" in cat or "hospital" in cat:
         return (
-            "1) Community & Family Health Awareness via Radio Jambo (Nairobi's #1 Swahili station and "
-            "among Kenya's top stations nationally) and Classic 105 (58.4% reach, skewing toward adults "
-            "aged 25-44 and mid-to-upper-income decision-makers); 2) Institutional Procurement & Public "
-            "Notices via The Star / MyGov (100,000 copies distributed countrywide)."
+            "1) Community, Family & Specialist Care Awareness via Radio Jambo (Nairobi's #1 Swahili station "
+            "with 16.0M national listeners), Gukena FM (trusted regional family reach across Nairobi, Mount "
+            "Kenya, and Rift Valley), Classic 105 (58.4% reach among adults aged 25-44 and mid-to-upper-income "
+            "decision-makers), and East FM (reaching affluent family households and corporate medical scheme "
+            "decision-makers); 2) Institutional Procurement & Public Notices via The Star / MyGov "
+            "(100,000 copies distributed countrywide)."
         )
     return (
         "1) National Print & Official Notice Credibility via The Star / MyGov (100,000 copies distributed "
-        "countrywide); 2) Targeted Broadcast Reach via Classic 105 (58.4% reach among adults aged 25-44 "
-        "and mid-to-upper-income decision-makers) and Radio Jambo (Nairobi's #1 Swahili station and among "
-        "Kenya's top stations nationally)."
+        "countrywide); 2) Integrated Broadcast Reach across Radio Africa Group's 26.2M-listener network: "
+        "Classic 105 (58.4% reach among 25-44 decision-makers), Radio Jambo (Nairobi's #1 Swahili station "
+        "with 16.0M listeners), Kiss 100 (43.9% reach), Homeboyz Radio (urban youth & sports), Gukena FM "
+        "(Nairobi, Mount Kenya & Rift Valley), and East FM (Asian business & investor community)."
     )
 
 
@@ -170,7 +179,7 @@ def build_first_touch_prompt(row: dict) -> str:
 
     lines = [
         "You are a senior B2B commercial account executive at Radio Africa Group in Nairobi, Kenya.",
-        "Write a crisp, high-converting initial B2B outreach email pitching Radio Africa Group's integrated print (The Star / MyGov) and broadcast (Classic 105, Kiss 100, Radio Jambo, East FM) advertising solutions.",
+        "Write a crisp, high-converting initial B2B outreach email pitching Radio Africa Group's integrated print (The Star / MyGov) and broadcast (Classic 105, Radio Jambo, Kiss 100, Homeboyz Radio, Gukena FM, East FM) advertising solutions.",
         "",
         "Target Details:",
         f"- Organization Name: {org_name}",
@@ -187,7 +196,7 @@ def build_first_touch_prompt(row: dict) -> str:
         f"   Subject: [Compelling, specific subject line tailored to {org_name}]",
         f'2. Open with "{salutation}"',
         f"3. Keep the body concise (160-220 words), practical, and tailored specifically to {org_name}'s sector in Kenya.",
-        "4. Highlight 2 concrete value pillars matching the recommended Radio Africa Group media angles above, incorporating the exact audience/distribution metrics provided (e.g., MyGov's 100,000 countrywide copies, Radio Jambo's #1 Nairobi Swahili and top national ranking, or Classic 105's 58.4% reach among 25-44 mid-to-upper-income decision-makers).",
+        "4. Highlight 2 concrete value pillars matching the recommended Radio Africa Group media angles above, incorporating the exact audience/distribution metrics provided (such as MyGov's 100,000 countrywide copies, Radio Jambo's #1 Nairobi Swahili ranking, Classic 105's 58.4% reach among 25-44 decision-makers, Kiss 100 & Homeboyz Radio's youth reach, Gukena FM's Nairobi/Mount Kenya/Rift Valley footprint, or East FM's commercial reach).",
         "5. Include one polite sentence noting that if their media buying/advertising is handled by a retained agency, they can forward the note to their account director for rate cards.",
         "6. End with a low-friction call to action for a brief 10-minute call this week.",
         "7. Use this exact signature block verbatim:",
@@ -231,7 +240,7 @@ def build_followup_prompt(row: dict) -> str:
         f"   Subject: Following up: Radio Africa Group & The Star / MyGov partnership for {org_name}",
         f'2. Open with "{salutation}"',
         "3. Keep it brief and respectful of their time (110-150 words). Briefly reference our note from last month without sounding pushy.",
-        "4. Reiterate one high-value reason to connect now using one specific proof point from the media angles above (such as MyGov's 100,000 countrywide distribution for statutory/tender notices, Classic 105's 58.4% reach among 25-44 decision-makers, or Radio Jambo's #1 Nairobi Swahili reach).",
+        "4. Reiterate one high-value reason to connect now using one specific proof point from the media angles above (such as MyGov's 100,000 countrywide distribution, Classic 105's 58.4% reach among 25-44 decision-makers, Radio Jambo's #1 Nairobi Swahili reach, Gukena FM's Mount Kenya/Rift Valley footprint, or Homeboyz Radio & Kiss 100's youth reach).",
         "5. Offer to share our latest MyGov & commercial rate card via email or WhatsApp, or jump on a quick 10-minute call.",
         "6. Use this exact signature block verbatim:",
         "Warm regards,",
