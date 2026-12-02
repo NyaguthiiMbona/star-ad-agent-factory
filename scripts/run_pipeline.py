@@ -59,29 +59,38 @@ def get_radio_africa_routing(category: str) -> str:
     cat = (category or "").lower()
     if "tvet" in cat or "technical" in cat or "education" in cat:
         return (
-            "Youth & Student Intake Reach (Kiss 100 & Radio Jambo) for prospective trainees/parents, "
-            "paired with Official Tender, Graduation & Accreditation Notices in The Star / MyGov."
+            "1) Official Tender, Graduation & Accreditation Notices via The Star / MyGov "
+            "(100,000 copies distributed countrywide across public offices, institutions, and key hubs); "
+            "2) Mass Student & Parent Intake Reach via Radio Jambo (Nairobi's #1 Swahili station and among "
+            "Kenya's top stations nationally) alongside Kiss 100 for youth awareness."
         )
     if "sacco" in cat or "real estate" in cat or "investment" in cat:
         return (
-            "Statutory & Legal Notice Credibility (The Star / MyGov) for AGM notices, title deed issuance "
-            "schedules, and land balloting updates, paired with High-Trust Executive & Diaspora Reach "
-            "(Classic 105 & East FM)."
+            "1) Statutory & Legal Notice Credibility via The Star / MyGov (100,000 copies distributed "
+            "countrywide) for AGM notices, title deed issuance schedules, and land balloting updates; "
+            "2) High-Trust Executive & Investor Reach via Classic 105 (ranked among Kenya's top radio "
+            "stations with 58.4% reach, skewing heavily toward adults aged 25-44 and mid-to-upper-income "
+            "professionals and decision-makers) plus East FM."
         )
     if "agro" in cat or "machinery" in cat or "agriculture" in cat or "climate" in cat:
         return (
-            "Grassroots Farmer & Agribusiness Reach (Radio Jambo & Regional Vernacular Stations) for "
-            "seasonal equipment/input campaigns, paired with Policy, Tender & Research Dissemination "
-            "in The Star / MyGov."
+            "1) Grassroots Farmer & Agribusiness Reach via Radio Jambo (Nairobi's #1 Swahili station and "
+            "among Kenya's top stations nationally) and regional vernacular stations for seasonal equipment "
+            "and input campaigns; 2) Policy, Tender & Research Dissemination via The Star / MyGov "
+            "(100,000 copies distributed countrywide)."
         )
     if "health" in cat or "medical" in cat or "hospital" in cat:
         return (
-            "Community & Family Health Awareness (Radio Jambo & Classic 105) for specialist clinics and "
-            "outreach camps, paired with Institutional Procurement & Public Notices in The Star / MyGov."
+            "1) Community & Family Health Awareness via Radio Jambo (Nairobi's #1 Swahili station and "
+            "among Kenya's top stations nationally) and Classic 105 (58.4% reach, skewing toward adults "
+            "aged 25-44 and mid-to-upper-income decision-makers); 2) Institutional Procurement & Public "
+            "Notices via The Star / MyGov (100,000 copies distributed countrywide)."
         )
     return (
-        "National Print & Official Notice Credibility (The Star / MyGov) combined with Targeted "
-        "Commercial Broadcast Reach (Classic 105, Kiss 100, and Radio Jambo)."
+        "1) National Print & Official Notice Credibility via The Star / MyGov (100,000 copies distributed "
+        "countrywide); 2) Targeted Broadcast Reach via Classic 105 (58.4% reach among adults aged 25-44 "
+        "and mid-to-upper-income decision-makers) and Radio Jambo (Nairobi's #1 Swahili station and among "
+        "Kenya's top stations nationally)."
     )
 
 
@@ -170,7 +179,7 @@ def build_first_touch_prompt(row: dict) -> str:
         f"- Role: {role or 'Executive Leadership'}",
         f"- Recipient Email: {email}",
         f"- Website Domain: {domain}",
-        f"- Recommended Radio Africa Group Media Angles: {routing_angles}",
+        f"- Recommended Radio Africa Group Media Angles & Audience Proof Points: {routing_angles}",
         "",
         "Strict Requirements:",
         "1. Format the top clearly with:",
@@ -178,7 +187,7 @@ def build_first_touch_prompt(row: dict) -> str:
         f"   Subject: [Compelling, specific subject line tailored to {org_name}]",
         f'2. Open with "{salutation}"',
         f"3. Keep the body concise (160-220 words), practical, and tailored specifically to {org_name}'s sector in Kenya.",
-        "4. Highlight 2 concrete value pillars matching the recommended Radio Africa Group media angles above.",
+        "4. Highlight 2 concrete value pillars matching the recommended Radio Africa Group media angles above, incorporating the exact audience/distribution metrics provided (e.g., MyGov's 100,000 countrywide copies, Radio Jambo's #1 Nairobi Swahili and top national ranking, or Classic 105's 58.4% reach among 25-44 mid-to-upper-income decision-makers).",
         "5. Include one polite sentence noting that if their media buying/advertising is handled by a retained agency, they can forward the note to their account director for rate cards.",
         "6. End with a low-friction call to action for a brief 10-minute call this week.",
         "7. Use this exact signature block verbatim:",
@@ -214,7 +223,7 @@ def build_followup_prompt(row: dict) -> str:
         f"- Contact Name: {contact_name or 'Not specified'}",
         f"- Role: {role or 'Executive Leadership'}",
         f"- Recipient Email: {email}",
-        f"- Recommended Radio Africa Group Media Angles: {routing_angles}",
+        f"- Recommended Radio Africa Group Media Angles & Audience Proof Points: {routing_angles}",
         "",
         "Strict Requirements:",
         "1. Format the top clearly with:",
@@ -222,7 +231,7 @@ def build_followup_prompt(row: dict) -> str:
         f"   Subject: Following up: Radio Africa Group & The Star / MyGov partnership for {org_name}",
         f'2. Open with "{salutation}"',
         "3. Keep it brief and respectful of their time (110-150 words). Briefly reference our note from last month without sounding pushy.",
-        "4. Reiterate one high-value reason to connect now (e.g., upcoming MyGov statutory/tender notice deadlines or seasonal broadcast campaign windows on Classic 105 / Kiss 100 / Radio Jambo).",
+        "4. Reiterate one high-value reason to connect now using one specific proof point from the media angles above (such as MyGov's 100,000 countrywide distribution for statutory/tender notices, Classic 105's 58.4% reach among 25-44 decision-makers, or Radio Jambo's #1 Nairobi Swahili reach).",
         "5. Offer to share our latest MyGov & commercial rate card via email or WhatsApp, or jump on a quick 10-minute call.",
         "6. Use this exact signature block verbatim:",
         "Warm regards,",
